@@ -1,0 +1,6 @@
+# build artifacts
+fw_dynamic.itb
+xv6-riscv-snu/kernel.bin
+xv6-riscv-snu/payload.bin
+
+.DS_Store

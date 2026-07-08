@@ -1,0 +1,8 @@
+[submodule "opensbi"]
+	path = opensbi
+	url = git@github.com:askrid/opensbi.git
+	branch = urop
+[submodule "xv6-riscv-snu"]
+	path = xv6-riscv-snu
+	url = git@github.com:askrid/xv6-riscv-snu.git
+	branch = urop

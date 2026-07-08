@@ -1,0 +1,51 @@
+/dts-v1/;
+
+/ {
+	description = "fw_dynamic firmware with guest payload (kernel+fs.img)";
+	#address-cells = <0x02>;
+
+	images {
+
+		opensbi {
+			description = "OpenSBI fw_dynamic hypervisor)";
+			data = /incbin/("opensbi/build/platform/generic/firmware/fw_dynamic.bin");
+			type = "firmware";
+			os = "opensbi";
+			arch = "riscv";
+			compression = "none";
+			load = <0x0 0x80000000>;
+			entry = <0x0 0x80000000>;
+		};
+
+		kernel {
+			description = "xv6+fs.img)";
+			data = /incbin/("xv6-riscv-snu/payload.bin");
+			type = "standalone";
+			os = "u-boot";
+			arch = "riscv";
+			compression = "none";
+			load = <0x0 0x80200000>;
+			entry = <0x0 0x80200000>;
+		};
+
+		fdt-1 {
+			description = "hifive-unmatched-a00";
+			data = /incbin/("board.dtb");
+			type = "flat_dt";
+			arch = "riscv";
+			compression = "none";
+			load = <0x0 0x89000000>;
+		};
+	};
+
+	configurations {
+		default = "conf-1";
+
+		conf-1 {
+			description = "xv6 fw_dynamic";
+			firmware = "opensbi";
+			loadables = "kernel";
+			fdt = "fdt-1";
+		};
+	};
+};
